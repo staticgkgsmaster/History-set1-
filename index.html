@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern History Online Test - Static GK GS Master</title>
+    <style>
+        :root {
+            --primary: #7c2d12;
+            --secondary: #c2410c;
+            --accent: #f59e0b;
+            --bg: #fefce8;
+            --card: #ffffff;
+            --text: #1e293b;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .timer-bar {
+            background: #1e1b18;
+            color: #fbbf24;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 68px;
+            z-index: 99;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px 40px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .start-screen h2 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #fff7ed;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #fed7aa;
+        }
+
+        .info-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .info-box strong {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit {
+            background: var(--success);
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #15803d;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+            margin-top: 12px;
+        }
+
+        .btn-telegram:hover {
+            background: #006699;
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .option-label:hover {
+            border-color: var(--secondary);
+            background: #fff7ed;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: var(--secondary);
+        }
+
+        .result-summary {
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff, #fff7ed);
+            border-top: 6px solid var(--primary);
+            border-left: none;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 15px auto;
+            box-shadow: 0 4px 12px rgba(124, 45, 18, 0.3);
+        }
+
+        .score-circle strong {
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+
+        .score-circle span {
+            font-size: 0.8rem;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 18px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .correct-opt {
+            background-color: #dcfce7 !important;
+            border-color: var(--success) !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .wrong-opt {
+            background-color: #fee2e2 !important;
+            border-color: var(--danger) !important;
+            color: #7f1d1d;
+        }
+
+        .explanation-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #fefce8;
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏛️ STATIC GK GS MASTER</h1>
+    <p>UPPCS | RO/ARO | UPSSSC | STET Online Mock Test</p>
+</header>
+
+<div id="timerBar" class="timer-bar hidden">
+    <span>📝 आधुनिक इतिहास (Modern History)</span>
+    <span>⏱️ समय शेष: <span id="timeDisplay">12:00</span></span>
+</div>
+
+<div class="container">
+    <!-- Start Screen -->
+    <div id="startScreen" class="card start-screen">
+        <h2>आधुनिक भारत का इतिहास — अभ्यास टेस्ट</h2>
+        <p style="color: #475569;">परीक्षा-उपयोगी 25 महत्वपूर्ण प्रश्न (Easy to Moderate Level)</p>
+        
+        <div class="info-grid">
+            <div class="info-box">
+                <span>कुल प्रश्न</span>
+                <strong>25 प्रश्न</strong>
+            </div>
+            <div class="info-box">
+                <span>कुल समय</span>
+                <strong>12 मिनट</strong>
+            </div>
+            <div class="info-box">
+                <span>अंक योजना</span>
+                <strong>+1 (No Negative)</strong>
+            </div>
+        </div>
+
+        <button class="btn" onclick="startQuiz()">टेस्ट शुरू करें (Start Test) 🚀</button>
+        <br>
+        <a href="https://t.me/staticgkgsmaster" target="_blank" class="btn btn-telegram">📲 Join Telegram Channel</a>
+    </div>
+
+    <!-- Quiz Form -->
+    <div id="quizScreen" class="hidden">
+        <form id="quizForm">
+            <div id="questionsContainer"></div>
+            <button type="button" class="btn btn-submit" onclick="submitQuiz()">टेस्ट सबमिट करें (Submit Test) ✅</button>
+        </form>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="hidden">
+        <div class="card result-summary">
+            <h2 style="color: var(--primary);">📊 आपका परीक्षा परिणाम (Scorecard)</h2>
+            <div class="score-circle">
+                <strong id="finalScore">0/25</strong>
+                <span>कुल अंक</span>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item" style="color: var(--success);">
+                    <strong id="correctCount">0</strong>
+                    <span>सही (Correct)</span>
+                </div>
+                <div class="stat-item" style="color: var(--danger);">
+                    <strong id="wrongCount">0</strong>
+                    <span>गलत (Wrong)</span>
+                </div>
+                <div class="stat-item" style="color: #64748b;">
+                    <strong id="unattemptedCount">0</strong>
+                    <span>छोड़े गए (Skipped)</span>
+                </div>
+            </div>
+            <button class="btn" onclick="location.reload()">🔄 पुनः टेस्ट दें</button>
+            <a href="https://t.me/staticgkgsmaster" target="_blank" class="btn btn-telegram">📲 और टेस्ट के लिए Telegram जुड़ें</a>
+        </div>
+
+        <h3 style="margin: 20px 0 12px; color: var(--primary);">📖 सभी प्रश्नों की विस्तृत व्याख्या (Solutions):</h3>
+        <div id="solutionsContainer"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Static GK GS Master | Telegram: @staticgkgsmaster
+</footer>
+
+<script>
+    const quizData = [
+        {
+            q: "भारत में आने वाले यूरोपीय व्यापारियों का सही कालक्रम (आगमन के अनुसार) क्या है?",
+            options: ["पुर्तगाली → डच → अंग्रेज → फ्रांसीसी", "पुर्तगाली → अंग्रेज → डच → फ्रांसीसी", "डच → पुर्तगाली → अंग्रेज → फ्रांसीसी", "अंग्रेज → पुर्तगाली → डच → फ्रांसीसी"],
+            ans: 0,
+            exp: "भारत में सबसे पहले 1498 में पुर्तगाली (वास्को द गामा), फिर डच (1602/1605), अंग्रेज (1608) और अंत में फ्रांसीसी (1664/1668) आए।"
+        },
+        {
+            q: "'प्लासी का युद्ध' (Battle of Plassey) किस वर्ष लड़ा गया था?",
+            options: ["1757 ई.", "1764 ई.", "1761 ई.", "1759 ई."],
+            ans: 0,
+            exp: "23 जून 1757 को रॉबर्ट क्लाइव के नेतृत्व में अंग्रेजी सेना और बंगाल के नवाब सिराजुद्दौला के बीच प्लासी का युद्ध हुआ था।"
+        },
+        {
+            q: "बंगाल में 'स्थायी बंदोबस्त' (Permanent Settlement) व्यवस्था किस गवर्नर-जनरल ने लागू की थी?",
+            options: ["लॉर्ड कार्नवालिस", "वारेन हेस्टिंग्स", "लॉर्ड वेलेजली", "लॉर्ड डलहौजी"],
+            ans: 0,
+            exp: "1793 ई. में लॉर्ड कार्नवालिस ने बंगाल, बिहार और उड़ीसा में जमींदारी प्रथा या 'स्थायी बंदोबस्त' लागू किया था।"
+        },
+        {
+            q: "'सती प्रथा' पर कानूनी प्रतिबंध लगाने में किस गवर्नर-जनरल की प्रमुख भूमिका थी?",
+            options: ["लॉर्ड विलियम बेंटिंक", "लॉर्ड कैनिंग", "लॉर्ड रिपन", "लॉर्ड कर्जन"],
+            ans: 0,
+            exp: "राजा राममोहन राय के प्रयासों से लॉर्ड विलियम बेंटिंक ने 1829 ई. में नियम-17 के तहत सती प्रथा को अवैध घोषित किया।"
+        },
+        {
+            q: "'हड़प नीति' या 'व्यपगत का सिद्धांत' (Doctrine of Lapse) किसके द्वारा शुरू किया गया था?",
+            options: ["लॉर्ड वेलेजली", "लॉर्ड डलहौजी", "लॉर्ड हेस्टिंग्स", "लॉर्ड ऑकलैंड"],
+            ans: 1,
+            exp: "लॉर्ड डलहौजी ने राज्य हड़प नीति अपनाई, जिसके तहत 1848 में सबसे पहले 'सतारा' को अंग्रेजी साम्राज्य में मिलाया गया।"
+        },
+        {
+            q: "'ब्रह्म समाज' (Brahmo Samaj) की स्थापना 1828 ई. में किसने की थी?",
+            options: ["स्वामी विवेकानंद", "राजा राममोहन राय", "स्वामी दयानंद सरस्वती", "आत्माराम पांडुरंग"],
+            ans: 1,
+            exp: "राजा राममोहन राय (भारतीय पुनर्जागरण के जनक) ने 1828 में कलकत्ता में ब्रह्म समाज की स्थापना की थी।"
+        },
+        {
+            q: "'वेदों की ओर लौटो' (Back to the Vedas) का प्रसिद्ध नारा किसने दिया था?",
+            options: ["स्वामी दयानंद सरस्वती", "स्वामी विवेकानंद", "रामकृष्ण परमहंस", "केशवचंद्र सेन"],
+            ans: 0,
+            exp: "स्वामी दयानंद सरस्वती ने 1875 में बंबई में 'आर्य समाज' की स्थापना की और 'वेदों की ओर लौटो' का नारा दिया।"
+        },
+        {
+            q: "1857 की क्रांति के समय 'कानपुर' में विद्रोह का नेतृत्व किसने किया था?",
+            options: ["कुँवर सिंह", "नाना साहब", "बेगम हजरत महल", "खान बहादुर खान"],
+            ans: 1,
+            exp: "कानपुर में नाना साहब (धोंदू पंत) ने नेतृत्व किया, जबकि सैन्य कमान तात्या टोपे के हाथ में थी।"
+        },
+        {
+            q: "भारतीय राष्ट्रीय कांग्रेस (INC) की स्थापना 1885 ई. में किस स्थान पर हुई थी?",
+            options: ["कलकत्ता", "बंबई (मुंबई)", "मद्रास", "दिल्ली"],
+            ans: 1,
+            exp: "28 दिसंबर 1885 को ए.ओ. ह्यूम के प्रयासों से बंबई के गोकुलदास तेजपाल संस्कृत कॉलेज में कांग्रेस की स्थापना हुई; इसके पहले अध्यक्ष व्योमेशचंद्र बनर्जी थे।"
+        },
+        {
+            q: "बंगाल विभाजन (1905) के विरोध में कौन-सा आंदोलन शुरू किया गया था?",
+            options: ["असहयोग आंदोलन", "स्वदेशी एवं बहिष्कार आंदोलन", "सविनय अवज्ञा आंदोलन", "भारत छोड़ो आंदोलन"],
+            ans: 1,
+            exp: "लॉर्ड कर्जन द्वारा 1905 में बंगाल विभाजन की घोषणा के विरोध में 7 अगस्त 1905 को कलकत्ता के टाउन हॉल से 'स्वदेशी आंदोलन' शुरू हुआ।"
+        },
+        {
+            q: "'गदर पार्टी' (Ghadar Party) की स्थापना 1913 ई. में कहाँ की गई थी?",
+            options: ["लंदन", "सैन फ्रांसिस्को (अमेरिका)", "पेरिस", "बर्लिन"],
+            ans: 1,
+            exp: "लाला हरदयाल और सोहन सिंह भकना ने 1913 में अमेरिका के सैन फ्रांसिस्को में गदर पार्टी की स्थापना की थी।"
+        },
+        {
+            q: "महात्मा गांधी ने भारत में अपना पहला सफल 'सत्याग्रह' कहाँ से प्रारंभ किया था?",
+            options: ["खेड़ा", "चंपारण", "अहमदाबाद", "बारदोली"],
+            ans: 1,
+            exp: "1917 ई. में बिहार के चंपारण में नील किसानों की 'तिनकठिया प्रणाली' के विरोध में गांधीजी ने भारत में पहला सत्याग्रह किया।"
+        },
+        {
+            q: "'जलियाँवाला बाग हत्याकांड' किस तिथि को घटित हुआ था?",
+            options: ["13 अप्रैल 1919", "13 मार्च 1919", "10 अप्रैल 1919", "18 मार्च 1919"],
+            ans: 0,
+            exp: "13 अप्रैल 1919 (बैसाखी के दिन) अमृतसर के जलियाँवाला बाग में शांतिपूर्ण सभा पर जनरल डायर ने गोली चलवाई थी।"
+        },
+        {
+            q: "किस घटना के कारण महात्मा गांधी ने 1922 ई. में 'असहयोग आंदोलन' वापस ले लिया था?",
+            options: ["काकोरी कांड", "चौरी-चौरा कांड", "साइमन कमीशन का आगमन", "जलियाँवाला बाग कांड"],
+            ans: 1,
+            exp: "4 फरवरी 1922 को गोरखपुर के चौरी-चौरा में भीड़ द्वारा पुलिस थाने में आग लगाने की हिंसक घटना से दुखी होकर गांधीजी ने आंदोलन स्थगित कर दिया।"
+        },
+        {
+            q: "'स्वराज पार्टी' (Swaraj Party) की स्थापना 1923 ई. में किसने की थी?",
+            options: ["सी.आर. दास और मोतीलाल नेहरू", "जवाहरलाल नेहरू और सुभाष चंद्र बोस", "बाल गंगाधर तिलक और एनी बेसेंट", "महात्मा गांधी और सरदार पटेल"],
+            ans: 0,
+            exp: "असहयोग आंदोलन की समाप्ति के बाद 1 जनवरी 1923 को चितरंजन दास (अध्यक्ष) और मोतीलाल नेहरू (महासचिव) ने स्वराज पार्टी बनाई।"
+        },
+        {
+            q: "'काकोरी ट्रेन एक्शन' (काकोरी कांड) किस वर्ष हुआ था?",
+            options: ["1924 ई.", "1925 ई.", "1927 ई.", "1928 ई."],
+            ans: 1,
+            exp: "9 अगस्त 1925 को हिंदुस्तान रिपब्लिकन एसोसिएशन (HRA) के क्रांतिकारियों (रामप्रसाद बिस्मिल, अशफाकउल्ला खान आदि) ने काकोरी में सरकारी खजाना लूटा था।"
+        },
+        {
+            q: "'साइमन कमीशन' (Simon Commission) भारत कब आया था?",
+            options: ["1927 ई.", "1928 ई.", "1929 ई.", "1930 ई."],
+            ans: 1,
+            exp: "साइमन कमीशन का गठन नवंबर 1927 में हुआ और यह 3 फरवरी 1928 को बंबई पहुँचा; इसमें एक भी भारतीय सदस्य न होने के कारण इसका तीव्र विरोध हुआ।"
+        },
+        {
+            q: "भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन में 'पूर्ण स्वराज' (Complete Independence) का प्रस्ताव पारित किया गया?",
+            options: ["कलकत्ता अधिवेशन (1928)", "लाहौर अधिवेशन (1929)", "कराची अधिवेशन (1931)", "लखनऊ अधिवेशन (1916)"],
+            ans: 1,
+            exp: "दिसंबर 1929 के लाहौर अधिवेशन (अध्यक्ष: जवाहरलाल नेहरू) में पूर्ण स्वराज का लक्ष्य घोषित किया गया और 26 जनवरी 1930 को पहला स्वतंत्रता दिवस मनाया गया।"
+        },
+        {
+            q: "महात्मा गांधी ने ऐतिहासिक 'दांडी मार्च' (नमक सत्याग्रह) की शुरुआत कब की थी?",
+            options: ["12 मार्च 1930", "6 अप्रैल 1930", "5 मार्च 1931", "8 अगस्त 1942"],
+            ans: 0,
+            exp: "गांधीजी ने 12 मार्च 1930 को साबरमती आश्रम से 78 अनुयायियों के साथ यात्रा शुरू की और 6 अप्रैल 1930 को दांडी पहुँचकर नमक कानून तोड़ा।"
+        },
+        {
+            q: "'पूना पैक्ट' (Poona Pact - 1932) किन दो नेताओं के बीच हुआ था?",
+            options: ["महात्मा गांधी और मुहम्मद अली जिन्ना", "महात्मा गांधी और डॉ. बी.आर. अंबेडकर", "जवाहरलाल नेहरू और डॉ. अंबेडकर", "महात्मा गांधी और लॉर्ड इरविन"],
+            ans: 1,
+            exp: "सितंबर 1932 में यरवदा जेल में महात्मा गांधी और डॉ. बी.आर. अंबेडकर के बीच पूना समझौता हुआ, जिसमें दलित वर्गों के लिए पृथक निर्वाचक मंडल की जगह संयुक्त निर्वाचन में आरक्षित सीटें दी गईं।"
+        },
+        {
+            q: "1939 ई. में कांग्रेस के अध्यक्ष पद से इस्तीफा देने के बाद सुभाष चंद्र बोस ने किस दल की स्थापना की थी?",
+            options: ["आजाद हिंद फौज", "फॉरवर्ड ब्लॉक (Forward Bloc)", "नौजवान भारत सभा", "गदर पार्टी"],
+            ans: 1,
+            exp: "त्रिपुरी अधिवेशन (1939) के बाद सुभाष चंद्र बोस ने कांग्रेस से त्यागपत्र देकर 'फॉरवर्ड ब्लॉक' की स्थापना की।"
+        },
+        {
+            q: "'करो या मरो' (Do or Die) का नारा महात्मा गांधी ने किस आंदोलन के दौरान दिया था?",
+            options: ["असहयोग आंदोलन", "सविनय अवज्ञा आंदोलन", "भारत छोड़ो आंदोलन (1942)", "खिलाफत आंदोलन"],
+            ans: 2,
+            exp: "8 अगस्त 1942 को बंबई के ग्वालिया टैंक मैदान से 'भारत छोड़ो आंदोलन' शुरू करते समय गांधीजी ने 'करो या मरो' का मंत्र दिया।"
+        },
+        {
+            q: "'कैबिनेट मिशन' (Cabinet Mission) भारत किस वर्ष आया था?",
+            options: ["1942 ई.", "1945 ई.", "1946 ई.", "1947 ई."],
+            ans: 2,
+            exp: "मार्च 1946 में पैथिक लॉरेंस, स्टैफोर्ड क्रिप्स और ए.वी. अलेक्जेंडर के नेतृत्व में कैबिनेट मिशन भारत आया, जिसके आधार पर संविधान सभा का गठन हुआ।"
+        },
+        {
+            q: "स्वतंत्र भारत के प्रथम और अंतिम भारतीय गवर्नर-जनरल कौन थे?",
+            options: ["लॉर्ड माउंटबेटन", "सी. राजगोपालाचारी", "डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू"],
+            ans: 1,
+            exp: "चक्रवर्ती राजगोपालाचारी स्वतंत्र भारत के पहले और अंतिम भारतीय गवर्नर-जनरल थे (जबकि लॉर्ड माउंटबेटन स्वतंत्र भारत के प्रथम गवर्नर-जनरल थे)।"
+        },
+        {
+            q: "'भारतीय प्रेस का मुक्तिदाता' (Liberator of the Indian Press) किस गवर्नर-जनरल को कहा जाता है?",
+            options: ["चार्ल्स मेटकाफ", "लॉर्ड लिटन", "लॉर्ड रिपन", "लॉर्ड मैकाले"],
+            ans: 0,
+            exp: "चार्ल्स मेटकाफ (1835-36) ने प्रेस पर लगे प्रतिबंधों को हटाया था, इसलिए उन्हें 'भारतीय प्रेस का मुक्तिदाता' कहा जाता है।"
+        }
+    ];
+
+    let timeLeft = 12 * 60;
+    let timerInterval;
+
+    function startQuiz() {
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("quizScreen").classList.remove("hidden");
+        document.getElementById("timerBar").classList.remove("hidden");
+        renderQuestions();
+        startTimer();
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        let html = "";
+        quizData.forEach((item, index) => {
+            html += `<div class="card">
+                <div class="q-title">प्रश्न ${index + 1}. ${item.q}</div>
+                <div class="options">`;
+            item.options.forEach((opt, optIdx) => {
+                html += `<label class="option-label">
+                    <input type="radio" name="q${index}" value="${optIdx}">
+                    <span>${opt}</span>
+                </label>`;
+            });
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById("timeDisplay").textContent = 
+                `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।");
+                submitQuiz();
+            }
+        }, 1000);
+    }
+
+    function submitQuiz() {
+        clearInterval(timerInterval);
+        document.getElementById("quizScreen").classList.add("hidden");
+        document.getElementById("timerBar").classList.add("hidden");
+        document.getElementById("resultScreen").classList.remove("hidden");
+
+        let score = 0;
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+        let solutionsHtml = "";
+
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+
+            if (userAns === -1) {
+                skipped++;
+            } else if (userAns === item.ans) {
+                score++;
+                correct++;
+            } else {
+                wrong++;
+            }
+
+            solutionsHtml += `<div class="card">
+                <div class="q-title">प्रश्न ${index + 1}. ${item.q}</div>
+                <div class="options">`;
+
+            item.options.forEach((opt, optIdx) => {
+                let cls = "option-label";
+                let badge = "";
+                if (optIdx === item.ans) {
+                    cls += " correct-opt";
+                    badge = " ✅ (सही उत्तर)";
+                } else if (optIdx === userAns && userAns !== item.ans) {
+                    cls += " wrong-opt";
+                    badge = " ❌ (आपका उत्तर)";
+                }
+                solutionsHtml += `<div class="${cls}">${opt}${badge}</div>`;
+            });
+
+            solutionsHtml += `</div>
+                <div class="explanation-box"><strong>💡 व्याख्या:</strong> ${item.exp}</div>
+            </div>`;
+        });
+
+        document.getElementById("finalScore").textContent = `${score}/${quizData.length}`;
+        document.getElementById("correctCount").textContent = correct;
+        document.getElementById("wrongCount").textContent = wrong;
+        document.getElementById("unattemptedCount").textContent = skipped;
+        document.getElementById("solutionsContainer").innerHTML = solutionsHtml;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
